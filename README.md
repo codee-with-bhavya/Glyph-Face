@@ -24,9 +24,10 @@ The result is more than a static ASCII image: the portrait can breathe, blink, a
 
 - **Photo-to-glyph portrait** — recreates an image using text characters.
 - **Living animation** — adds subtle movement to make the portrait feel animated.
-- **Blinking and expression** — brings facial details to life.
+- **Blinking and eye-tracking** — the eyes blink naturally and follow your cursor.
 - **Cursor interaction** — the portrait responds as you move your pointer.
 - **Pure web technologies** — built with HTML, CSS, and vanilla JavaScript.
+- **Private by design** — your photo is processed in your browser and never uploaded.
 
 ## 🖥️ Live Demo
 
@@ -51,8 +52,9 @@ No frontend framework is required.
 Glyph-Face/
 ├── index.html          # Main application page
 ├── style.css           # Styling and visual presentation
-├── portrait.js         # Portrait-related logic
-└── animated-glyph.js   # Glyph animation and rendering logic
+├── portrait.js         # Portrait settings (eye, face and wind positions)
+├── animated-glyph.js   # Glyph animation and rendering logic
+└── LICENSE.md          # MIT license
 ```
 
 ## 🚀 Run Locally
@@ -71,7 +73,7 @@ cd Glyph-Face
 
 ### 3. Start the application
 
-You can open `index.html` directly in a modern browser.
+You can open `index.html` directly in a modern browser, then choose or drop a photo onto the page.
 
 Alternatively, start a local server with Python:
 
@@ -81,12 +83,24 @@ python -m http.server 8000
 
 Then open **http://localhost:8000** in your browser.
 
+## 🎮 Controls
+
+| Input | What it does |
+| --- | --- |
+| Move the mouse | Eyes follow the cursor, and a soft ripple spreads around it |
+| Click | Sends a ripple across the portrait |
+| `C` | Set-up mode: click the left eye, right eye, then the chin to switch on blinking and eye-tracking for your photo |
+| `D` | Show or hide the debug overlay (face and eye shapes) |
+| `T` | Switch between dark and paper themes |
+| `S` | Save the current frame as a PNG |
+| `R` | Replay the opening reveal |
+
 ## ⚙️ How It Works
 
 At a high level, Glyph-Face combines image-to-character rendering with a JavaScript animation loop:
 
 1. **Image input** — a photograph provides the visual source.
-2. **Glyph representation** — image information is represented through text characters.
+2. **Glyph representation** — each pixel's brightness picks a character (light to dense), and each character keeps the photo's colour.
 3. **Rendering** — the character-based portrait is drawn in the browser.
 4. **Animation** — JavaScript updates visual elements over time to create movement.
 5. **Interaction** — pointer movement adds a responsive layer to the experience.
@@ -100,6 +114,12 @@ Glyph-Face explores how familiar web technologies can be used for expressive, ge
 - Image processing concepts
 - Real-time browser animation
 - Interactive user experiences
+
+## 📄 License
+
+Released under the [MIT License](LICENSE.md).
+
+This project is based on the MIT-licensed *Animated ASCII Portrait* project, and its original copyright notice is kept in the license file.
 
 ## 👨‍💻 Author
 
